@@ -59,7 +59,11 @@ main.content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap
 .ch{display:flex;flex-direction:column;gap:8px;padding:16px 20px 14px;border-bottom:1px solid #D9DEE4;background:#FAFBFC}
 .cb{display:flex;flex-direction:column;gap:10px;padding:8px 12px 14px}
 .lines{display:flex;flex-direction:column}
-.lines>.ln+.ln,.lines>.talk+.ln{border-top:1px dashed #DCE0E5;border-radius:0}
+.lines>.ln{border-radius:0;border-width:0 0 1px 0;border-style:dashed;border-color:#DCE0E5}
+.lines>.ln:last-child{border-bottom-color:transparent}
+.lines>.ln.on{border:1px solid #9DB6D8;border-radius:8px;margin:6px 0 0}
+.lines>.talk{border-bottom:1px dashed #DCE0E5;padding-bottom:12px}
+.lines>.talk:last-child{border-bottom:0}
 .cb>.olink,.cb>.toggle{margin-left:8px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
 .tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--accent-s);color:var(--accent-d)}
@@ -145,7 +149,7 @@ function readHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get
 function writeHash(){const p=new URLSearchParams();p.set('v',S.view);if(S.view==='dept'){p.set('m',S.menu);if(S.guk)p.set('g',S.guk);if(S.dept!=='전체')p.set('d',S.dept)}else if(S.member)p.set('p',S.member);history.replaceState(null,'','#'+p.toString())}
 function total(cat){return(IDX.index[cat]||[]).reduce((a,g)=>a+g.n,0)}
 function renderRail(){const r=$('rail');r.innerHTML='';r.style.display=S.view==='dept'||S.q.trim().length>=2?'':'none';for(const k of IDX.menuOrder){const on=k===S.menu;const t=total(k);r.append(el('button',{type:'button',class:'station'+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{clearQ();S.view='dept';S.menu=k;S.dept='전체';S.guk=null;S.open={};update()}},el('span',{class:'dot',style:'border-color:'+COLORS[k][2]}),el('span',{class:'nm'},IDX.labels[k]),el('span',{class:'ct'},t?('질의 '+t.toLocaleString()+'건'):'게시 전')))}}
-function renderSideDept(){const s=$('side');s.innerHTML='';s.append(el('h2',null,'국·기관 · 질의 건수'));const list=IDX.index[S.menu]||[];if(!list.length){s.append(el('p',{class:'note',style:'margin:8px'},'게시된 회의록이 없습니다.'));return}if(!S.guk||!list.find(g=>g.guk===S.guk))S.guk=(list.find(g=>g.n>0)||list[0]).guk;for(const g of list){const on=g.guk===S.guk;s.append(el('button',{type:'button',class:'item'+(on?' on':'')+(g.n?'':' zero'),'aria-current':on?'true':null,onclick:()=>{S.guk=g.guk;S.dept='전체';S.open={};update()}},el('span',null,g.guk),el('span',{class:'n'},g.n+'건')))}}
+function renderSideDept(){const s=$('side');s.innerHTML='';s.append(el('h2',null,'국·기관 · 질의 건수'));const list=IDX.index[S.menu]||[];if(!list.length){s.append(el('p',{class:'note',style:'margin:8px'},'게시된 회의록이 없습니다.'));return}if(!S.guk||!list.find(g=>g.guk===S.guk))S.guk=(list.find(g=>g.guk==='기획혁신국'&&g.n>0)||list.find(g=>g.n>0)||list[0]).guk;for(const g of list){const on=g.guk===S.guk;s.append(el('button',{type:'button',class:'item'+(on?' on':'')+(g.n?'':' zero'),'aria-current':on?'true':null,onclick:()=>{S.guk=g.guk;S.dept='전체';S.open={};update()}},el('span',null,g.guk),el('span',{class:'n'},g.n+'건')))}}
 function histFor(id){const h=HIST.find(x=>x.ids.includes(id));return h}
 function bubble(who,text,kind,url){const p=el('p',null,text);const b=el('div',{class:'bub'+(kind==='e'?' e':'')},el('span',{class:'who'},who),p);if(text.length>320){p.classList.add('clamp');const m=el('button',{type:'button',class:'more',onclick:()=>{p.classList.toggle('clamp');m.textContent=p.classList.contains('clamp')?'더 보기':'접기'}},'더 보기');b.append(m)}if(url)b.append(olink(url,'원문에서 이 발언 보기'));return b}
 function findBlock(id){const mid=+id.split('-')[0];return(CARDS[mid]||[]).find(b=>b.id===id)}
