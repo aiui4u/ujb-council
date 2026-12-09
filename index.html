@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의정부시의회 회의록 부서별 정리</title>
+<meta name="description" content="제10대 의정부시의회 공식 회의록을 부서별 4줄 요약과 실제 대화로 정리했습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F2;--surface:#FFFFFF;--ink:#13202E;--ink2:#1B2430;--muted:#5B6472;--muted2:#4A5361;--line:#E2E5EA;--line2:#CFD5DD;--accent:#0D5C91;--accent-d:#083D61;--accent-s:#E3EFF8;--soft:#F1F2F4;--rail:#C9D3DD}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink2);background:var(--bg);line-height:1.5}
+a{color:var(--accent)}a:hover{color:var(--accent-d)}
+button,input{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2F6FD0;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:10}.skip:focus{left:8px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0 18px}
+.hrow h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+.sub1{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--accent)}
+.sub2{margin:0;font-size:13px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-dark{height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:22px;padding:0 14px;height:44px;background:#fff;min-width:260px}
+.search input{border:0;outline:0;font-size:14px;flex:1;background:transparent;color:var(--ink2)}
+.rail{position:relative;display:grid;grid-template-columns:repeat(5,minmax(96px,1fr));padding:4px 0 22px;overflow-x:auto}
+.rail::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:10px;border-radius:4px;background:var(--rail)}
+.station{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:0 4px;min-height:44px}
+.dot{width:44px;height:44px;border-radius:22px;background:#fff;border:7px solid}
+.station.on .dot{border-width:13px}
+.station .nm{white-space:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+.station.on .nm{font-weight:700}
+.station .ct{font-size:14px;font-weight:500;color:#3A4452}
+.station.on .ct{font-weight:700;color:var(--ink)}
+.layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding:24px 0 48px}
+aside.side{flex:0 1 260px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.side h2{margin:4px 8px 10px;font-size:12px;font-weight:500;color:var(--muted)}
+.side .grp{margin:12px 8px 6px;font-size:12px;font-weight:700;color:var(--muted2)}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-size:14px;text-align:left;color:var(--ink2)}
+.item:hover{background:var(--soft)}
+.item.on{background:var(--accent-s);color:var(--accent-d);font-weight:700}
+.item.zero{color:#8A939E}.chip.zero{color:#8A939E;border-style:dashed}
+.item .n{font-size:12px;color:var(--muted);font-weight:400}
+main.content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.eyebrow{margin:0;font-size:13px;color:var(--muted)}
+.h2{margin:0;font-size:22px;font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border-radius:18px;font-size:13px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.chip .b{font-size:12px;font-weight:500;padding:1px 7px;border-radius:9px;background:var(--soft);color:var(--muted2)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on .b{background:#fff;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.hrow h1{font-size:22px}.search{min-width:0;flex:1}}
+.card{background:var(--surface);border:1px solid #C3CBD4;border-top:4px solid var(--accent);border-radius:6px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(19,32,46,.07)}
+.ch{display:flex;flex-direction:column;gap:8px;padding:16px 20px 14px;border-bottom:1px solid #D9DEE4;background:#FAFBFC}
+.cb{display:flex;flex-direction:column;gap:10px;padding:8px 12px 14px}
+.lines{display:flex;flex-direction:column}
+.lines>.ln+.ln,.lines>.talk+.ln{border-top:1px dashed #DCE0E5;border-radius:0}
+.cb>.olink,.cb>.toggle{margin-left:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--accent-s);color:var(--accent-d)}
+.tag.gray{background:var(--soft);color:var(--muted2);font-weight:400}
+.tag.wait{background:#FFF4E5;color:#8A4B08;border:1px solid #F3C98B}
+.card h3{margin:0;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;line-height:1.45;color:var(--ink)}
+.ln{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.6;color:var(--ink2);background:transparent;border:1px solid transparent}
+.ln:hover{background:var(--soft)}
+.ln.on{background:var(--accent-s);border-color:#9DB6D8}
+.ln .lb{flex:none;min-width:34px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--muted2);margin-top:2px;text-align:center}
+.talk{display:flex;flex-direction:column;gap:8px;padding:6px 4px 10px 12px}
+.bub{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.bub.e{align-items:flex-end}
+.bub .who{font-size:12px;color:var(--muted)}
+.bub p{margin:0;max-width:88%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.65;background:var(--soft);color:var(--ink2);white-space:pre-line}
+.bub.e p{background:var(--accent-s);color:var(--accent-d)}
+.bub p.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.more{border:0;background:transparent;color:var(--accent);font-size:12px;padding:2px 0;min-height:28px}
+.olink{font-size:12px;display:inline-flex;align-items:center;gap:4px;min-height:28px}
+.toggle{align-self:flex-start;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line2);background:#fff;font-size:13px;color:var(--ink2)}
+.cf{border-top:1px solid #D9CDB8;background:#F7F3EA;padding:12px 20px 14px;display:flex;flex-direction:column;gap:8px;border-radius:0 0 6px 6px}
+.cf .ht{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted2)}
+.cf .hl{font-size:15px;font-weight:700;letter-spacing:.3px;color:#3E2F20;padding-left:9px;border-left:3px solid #5A4632;line-height:1.2}
+.cf .hw{padding:2px 9px;border-radius:5px;background:#5A4632;color:#fff;font-size:12px}
+.cf .hn{font-size:12px;font-weight:400;color:#7A6A55}
+.cf .hrowi+.hrowi{border-top:1px dashed #D9CDB8;padding-top:8px}
+.hist{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:#FAFBFC}
+.hist .ht{font-size:12px;font-weight:700;color:var(--muted2)}
+.hrowi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;line-height:1.5}
+.mchip{flex:none;font-size:12px;font-weight:500;padding:2px 9px;border-radius:6px;border:1px solid}
+.empty{background:#fff;border:1px dashed var(--line2);border-radius:14px;padding:40px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px}
+.bar .tr{height:14px;background:#EEF0F3;border-radius:7px;overflow:hidden}
+.bar .fl{height:100%;border-radius:7px;background:var(--accent)}
+.note{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
+.res{display:flex;flex-direction:column;gap:8px}
+.ritem{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ritem:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);background:#fff}
+footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1.7}
+.rail .station{min-width:96px}
+@media (max-width:720px){.rail{grid-template-columns:repeat(5,128px);margin:0 -16px;padding-left:8px;padding-right:8px}.rail::before{left:72px;right:auto;width:512px}aside.side{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:12px}.side h2,.side .grp,.side .note{display:none}.item{flex:none;width:auto;white-space:nowrap;border:1px solid var(--line2);border-radius:20px;gap:8px}.layout{padding-top:12px}.bar{grid-template-columns:120px minmax(0,1fr) 44px}}
+.home{color:inherit;text-decoration:none}.home:hover{color:var(--accent)}
+.shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="top">
+<div class="wrap">
+<div class="hrow">
+<div><h1><a href="#" id="home" class="home" title="처음 화면으로">의정부시의회 회의록 부서별 정리</a></h1><p class="sub1">제10대 의정 노선 · 역을 누르면 그 회의의 질의가 열립니다</p><p class="sub2">공식 회의록 기준 · 부서별 4줄 요약 (줄을 누르면 실제 대화가 열립니다)</p></div>
+<div class="tools">
+<button type="button" class="btn-dark" id="viewBtn">의원 질의 노트</button>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">검색</span><input id="q" type="search" placeholder="부서, 의원, 키워드 검색" autocomplete="off"></label>
+</div>
+</div>
+<nav class="rail" id="rail" aria-label="메뉴"></nav>
+</div>
+</header>
+<div class="wrap"><div class="layout"><aside class="side" id="side" aria-label="목록"></aside><main class="content" id="content" tabindex="-1"></main></div></div>
+<footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들고 담당자가 확인하며, 정확한 내용은 원문 회의록을 기준으로 합니다. 의원별 비율과 반복 주제는 자동 집계이며 순위나 평가를 뜻하지 않습니다. <span id="upd"></span></p></div></footer>
+<script>
+const COLORS={plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
+const S={view:'dept',menu:'audit',guk:null,dept:'전체',member:null,q:'',open:{}};
+let IDX,SUM,HIST,MEM,SEARCH,SKIP=new Set();const CARDS={};
+const $=id=>document.getElementById(id);
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
+const ext=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','12');s.setAttribute('height','12');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2');s.setAttribute('aria-hidden','true');s.innerHTML='<path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"></path>';return s};
+const olink=(url,txt)=>url?el('a',{class:'olink',href:url,target:'_blank',rel:'noopener'},txt,ext()):null;
+const mchip=k=>el('span',{class:'mchip',style:`background:${COLORS[k][0]};color:${COLORS[k][1]};border-color:${COLORS[k][2]}`},IDX.labels[k]);
+const ORG_G=['시민주권담당관','감사담당관','청년담당관','기획혁신국','경제산업국','시민안전국','자치행정국','교통국','복지국','문화교육국','도시주택국','기후에너지환경국','보건소','맑은물사업소','흥선·호원권역국'];
+const ORG_D={'기획혁신국':['기획예산과','홍보미디어과','AI혁신과','AI정보과'],'경제산업국':['기업투자유치과','소상공인과','도시개발과','공여지개발과'],'시민안전국':['도시안전과','도로관리과','하천과','도시정원과','녹지산림과'],'자치행정국':['자치행정과','회계과','민원여권과','세정과','징수과'],'교통국':['철도교통과','버스정책과','도로조성과','주차관리과','자동차관리과'],'복지국':['복지정책과','노인복지과','장애인복지과','성평등보육과','아동돌봄과'],'문화교육국':['문화예술과','교육청소년과','체육과','도서관정책과','도서관운영과'],'도시주택국':['도시정책과','주택과','건축과','도시재생과','도시경관과','토지정보과'],'기후에너지환경국':['기후에너지과','환경과','자원순환과','도시농업과'],'보건소':['보건정책과','감염병관리과','건강증진과','동부보건과','위생과'],'맑은물사업소':['맑은물운영과','수도과','하수과','하수처리과'],'흥선·호원권역국':['민원허가과','복지지원과','의정부1동','의정부2동','호원1동','호원2동','가능동','녹양동']};
+function orgSort(){const U=new Map();for(const c of IDX.menuOrder)for(const g of (IDX.index[c]||[])){if(!U.has(g.guk))U.set(g.guk,new Set());for(const [d] of g.depts)U.get(g.guk).add(d)}
+for(const [g,o] of Object.entries(ORG_D)){if(!U.has(g))U.set(g,new Set());for(const d of o)U.get(g).add(d)}
+for(const c of IDX.menuOrder){const l=IDX.index[c]=IDX.index[c]||[];for(const [gk,ds] of U){let g=l.find(x=>x.guk===gk);if(!g){g={guk:gk,n:0,depts:[]};l.push(g)}for(const d of ds)if(!g.depts.find(x=>x[0]===d))g.depts.push([d,0])}}
+const rank=(arr,x)=>{const i=arr.indexOf(x);return i<0?999:i};for(const c in IDX.index){const l=IDX.index[c];const pos=new Map(l.map((g,i)=>[g.guk,i]));const gr=x=>x==='출자·출연기관'?1000:rank(ORG_G,x);l.sort((a,b)=>gr(a.guk)-gr(b.guk)||pos.get(a.guk)-pos.get(b.guk));for(const g of l){const o=ORG_D[g.guk]||[];const dp=new Map(g.depts.map((d,i)=>[d[0],i]));g.depts.sort((a,b)=>rank(o,a[0])-rank(o,b[0])||dp.get(a[0])-dp.get(b[0]))}}}
+async function j(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u);return r.json()}
+async function cardsFor(mid){if(!CARDS[mid])CARDS[mid]=await j('data/cards/'+mid+'.json');return CARDS[mid]}
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('m'))S.menu=p.get('m');if(p.get('g'))S.guk=p.get('g');if(p.get('d'))S.dept=p.get('d');if(p.get('v'))S.view=p.get('v');if(p.get('p'))S.member=p.get('p')}
+function writeHash(){const p=new URLSearchParams();p.set('v',S.view);if(S.view==='dept'){p.set('m',S.menu);if(S.guk)p.set('g',S.guk);if(S.dept!=='전체')p.set('d',S.dept)}else if(S.member)p.set('p',S.member);history.replaceState(null,'','#'+p.toString())}
+function total(cat){return(IDX.index[cat]||[]).reduce((a,g)=>a+g.n,0)}
+function renderRail(){const r=$('rail');r.innerHTML='';r.style.display=S.view==='dept'||S.q.trim().length>=2?'':'none';for(const k of IDX.menuOrder){const on=k===S.menu;const t=total(k);r.append(el('button',{type:'button',class:'station'+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{clearQ();S.view='dept';S.menu=k;S.dept='전체';S.guk=null;S.open={};update()}},el('span',{class:'dot',style:'border-color:'+COLORS[k][2]}),el('span',{class:'nm'},IDX.labels[k]),el('span',{class:'ct'},t?('질의 '+t.toLocaleString()+'건'):'게시 전')))}}
+function renderSideDept(){const s=$('side');s.innerHTML='';s.append(el('h2',null,'국·기관 · 질의 건수'));const list=IDX.index[S.menu]||[];if(!list.length){s.append(el('p',{class:'note',style:'margin:8px'},'게시된 회의록이 없습니다.'));return}if(!S.guk||!list.find(g=>g.guk===S.guk))S.guk=(list.find(g=>g.n>0)||list[0]).guk;for(const g of list){const on=g.guk===S.guk;s.append(el('button',{type:'button',class:'item'+(on?' on':'')+(g.n?'':' zero'),'aria-current':on?'true':null,onclick:()=>{S.guk=g.guk;S.dept='전체';S.open={};update()}},el('span',null,g.guk),el('span',{class:'n'},g.n+'건')))}}
+function histFor(id){const h=HIST.find(x=>x.ids.includes(id));return h}
+function bubble(who,text,kind,url){const p=el('p',null,text);const b=el('div',{class:'bub'+(kind==='e'?' e':'')},el('span',{class:'who'},who),p);if(text.length>320){p.classList.add('clamp');const m=el('button',{type:'button',class:'more',onclick:()=>{p.classList.toggle('clamp');m.textContent=p.classList.contains('clamp')?'더 보기':'접기'}},'더 보기');b.append(m)}if(url)b.append(olink(url,'원문에서 이 발언 보기'));return b}
+function findBlock(id){const mid=+id.split('-')[0];return(CARDS[mid]||[]).find(b=>b.id===id)}
+function cardEl(b){const M=IDX.meetings[b.mid];const sm=SUM[b.id];const card=el('article',{class:'card',id:'c-'+b.id,style:'border-top-color:'+COLORS[b.cat][2]});
+const meta=el('div',{class:'meta'},el('span',{class:'tag'},b.dept===b.guk&&!/담당관$|기관$/.test(b.dept)?b.guk+' 공통':b.dept),b.then?el('span',{class:'tag gray'},'당시 '+b.then):null,el('span',null,b.asker+' · '+M.date+' · '+M.committee),sm?null:(SKIP.has(b.id)?el('span',{class:'tag gray'},'인사·진행 발언'):el('span',{class:'tag wait'},'요약 준비 중')));
+card.append(el('div',{class:'ch'},meta,el('h3',null,sm?sm.title:b.title)));const body=el('div',{class:'cb'});
+if(sm){const box=el('div',{class:'lines'});sm.lines.forEach((l,i)=>{const k=b.id+':'+i;const on=!!S.open[k];const btn=el('button',{type:'button',class:'ln'+(on?' on':''),'aria-expanded':on?'true':'false',onclick:()=>{S.open[k]=!S.open[k];redrawCard(b)}},el('span',{class:'lb'},l[0]),el('span',null,l[1]));box.append(btn);if(on){const t=el('div',{class:'talk'});for(const q of l[2])t.append(bubble(q[0],q[1],/과장|국장|소장|담당관|사장|대표/.test(q[0])?'e':'m',q[2]));box.append(t)}});body.append(box)}
+else{const k=b.id+':all';const on=!!S.open[k];body.append(el('button',{type:'button',class:'toggle','aria-expanded':on?'true':'false',onclick:()=>{S.open[k]=!S.open[k];redrawCard(b)}},on?'대화 접기':'대화 보기 ('+b.turns.length+')'));if(on){const t=el('div',{class:'talk'});for(const q of b.turns)t.append(bubble(q[0],q[1],q[2],null));body.append(t)}body.append(olink(b.url,'원문 해당 위치로'))}
+card.append(body);const h=histFor(b.id);if(h){const others=h.ids.filter(x=>x!==b.id);const box=el('div',{class:'cf'},el('span',{class:'ht'},el('span',{class:'hl'},'History'),el('span',{class:'hw'},h.word)));for(const oid of others){const ob=findBlock(oid);const om=+oid.split('-')[0];const M2=IDX.meetings[om];const row=el('div',{class:'hrowi'});if(ob){row.append(mchip(ob.cat),el('span',{style:'color:#5B6472'},M2.date),el('span',{style:'font-weight:500'},ob.asker),el('span',null,(SUM[oid]||{}).title||ob.title),olink(ob.url,'원문 해당 위치로'))}else{row.append(el('span',{style:'color:#5B6472'},M2.date+' 회의'))}box.append(row)}card.append(box)}
+return card}
+function redrawCard(b){const old=$('c-'+b.id);if(old)old.replaceWith(cardEl(b))}
+async function renderDept(){const c=$('content');c.innerHTML='';const lab=IDX.labels[S.menu];if(S.menu==='budget'||!(IDX.index[S.menu]||[]).length){c.append(el('p',{class:'eyebrow'},lab+' · '+IDX.when[S.menu]),el('div',{class:'empty'},'2027년도 예산안 회의록은 시의회 게시 후 자동으로 채워집니다.'));return}
+c.append(el('div',null,el('p',{class:'eyebrow'},lab+' · '+IDX.when[S.menu]),el('h2',{class:'h2'},S.guk)));
+const g=(IDX.index[S.menu]||[]).find(x=>x.guk===S.guk);const chips=el('div',{class:'chips',role:'group','aria-label':'부서'});const all=[['전체',g.n]].concat(g.depts);for(const [d,n] of all){const on=d===S.dept;chips.append(el('button',{type:'button',class:'chip'+(on?' on':'')+(n?'':' zero'),'aria-pressed':on?'true':'false',onclick:()=>{S.dept=d;S.open={};update()}},d===S.guk&&!/담당관$|기관$/.test(d)?'국 공통':d,el('span',{class:'b'},n+'건')))}c.append(chips);
+const loading=el('p',{class:'note'},'불러오는 중…');c.append(loading);const mids=IDX.mids[S.menu+'|'+S.guk]||[];const lists=await Promise.all(mids.map(cardsFor));let bl=lists.flat().filter(b=>b.cat===S.menu&&b.guk===S.guk&&(S.dept==='전체'||b.dept===S.dept));bl.sort((a,b)=>(SUM[b.id]?2:SKIP.has(b.id)?0:1)-(SUM[a.id]?2:SKIP.has(a.id)?0:1)||IDX.meetings[a.mid].date.localeCompare(IDX.meetings[b.mid].date)||a.id.localeCompare(b.id,undefined,{numeric:true}));loading.remove();
+if(!bl.length){c.append(el('div',{class:'empty'},S.guk==='시민주권담당관'&&(S.menu==='plan'||S.menu==='supp')?'시민주권담당관은 2026년 10월 2일 조직개편으로 신설되어 이 회의 당시에는 없던 부서입니다.':'이 회의에서는 해당 부서에 대한 질의가 없었습니다.'));return}const grid=el('div',{class:'grid'});bl.forEach(b=>grid.append(cardEl(b)));c.append(grid);if(S.focus){const t=$('c-'+S.focus);if(t){t.scrollIntoView({block:'center'});t.style.outline='3px solid #E0B100'}S.focus=null}}
+function renderSideMember(){const s=$('side');s.innerHTML='';for(const cm of ['행정복지위원회','도시환경위원회']){s.append(el('p',{class:'grp'},cm));for(const m of MEM.filter(x=>x.committee===cm)){const on=m.name===S.member;s.append(el('button',{type:'button',class:'item'+(on?' on':''),onclick:()=>{S.member=m.name;update()}},m.name))}}}
+function renderMember(){const c=$('content');c.innerHTML='';if(!S.member||!MEM.find(x=>x.name===S.member))S.member=MEM.find(x=>x.committee==='행정복지위원회').name;const m=MEM.find(x=>x.name===S.member);
+c.append(el('p',{class:'eyebrow'},'의원 질의 노트 · 제10대 공식 회의록에서 의원별로 자주 질의한 부서와 반복해서 다룬 주제를 정리했습니다'));
+c.append(el('section',{class:'panel',style:'flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:10px'},el('h2',{class:'h2',style:'font-size:26px'},m.name+' 의원'),el('span',{style:'font-size:14px;color:#5B6472'},m.committee)));
+const mx=Math.max(...m.dept.map(d=>d.pct))||1;const p1=el('section',{class:'panel'},el('div',{style:'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline'},el('h3',{style:'margin:0;font-size:17px'},'관심 분야 분포'),el('span',{class:'note'},'부서(과)별 질의 비율 · 상위 6개')));for(const d of m.dept)p1.append(el('div',{class:'bar'},el('span',null,d.name),el('div',{class:'tr'},el('div',{class:'fl',style:'width:'+Math.round(100*d.pct/mx)+'%'})),el('span',{style:'text-align:right;color:#4A5361'},d.pct+'%')));c.append(p1);
+const p2=el('section',{class:'panel'},el('div',{style:'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline'},el('h3',{style:'margin:0;font-size:17px'},'반복해서 다룬 주제'),el('span',{class:'note'},'같은 부서에 같은 주제를 서로 다른 날 다시 질의한 경우')));if(!m.repeats.length)p2.append(el('p',{class:'note',style:'font-size:14px'},'서로 다른 회의에서 같은 주제를 다시 질의한 기록이 자동 추출되지 않았습니다.'));for(const r of m.repeats){const box=el('div',{class:'hist'},el('div',{class:'hrowi'},el('span',{style:'font-size:15px;font-weight:700'},'History · '+r.word),el('span',{class:'tag'},r.dept),el('span',{class:'note'},r.meetings+'개 회의')));for(const h of r.items)box.append(el('div',{class:'hrowi',style:'align-items:flex-start'},mchip(h.cat),el('span',{style:'color:#5B6472;flex:none'},h.date),el('span',{style:'flex:1 1 300px;min-width:0'},h.quote),olink(h.url,'원문 해당 위치로')));p2.append(box)}c.append(p2);
+c.append(el('p',{class:'note'},'비율은 한 의원이 같은 부서에 이어서 한 질의를 하나로 묶어 계산했습니다. 자동 집계이며 의원 간 순위나 평가를 뜻하지 않습니다.'))}
+function renderSearch(){const c=$('content');c.innerHTML='';const q=S.q.trim();const words=q.split(/\s+/).filter(Boolean);const hits=SEARCH.filter(r=>{const hay=(r[2]+' '+r[3]+' '+r[4]+' '+r[6]+' '+IDX.labels[r[1]]);return words.every(w=>hay.includes(w))}).slice(0,200);c.append(el('div',{class:'shead'},el('h2',{class:'h2'},'검색 결과'),el('button',{type:'button',class:'toggle',onclick:()=>{clearQ();update()}},'✕ 검색 닫기')));c.append(el('p',{class:'note'},'"'+q+'" · '+hits.length+'건'+(hits.length===200?' (상위 200건)':'')));const box=el('div',{class:'res'});for(const r of hits){box.append(el('button',{type:'button',class:'ritem',onclick:()=>{S.q='';$('q').value='';S.view='dept';S.menu=r[1];S.guk=r[2];S.dept=r[3];S.focus=r[0];S.open={};S.open[r[0]+(SUM[r[0]]?':0':':all')]=true;update()}},el('span',{class:'meta'},mchip(r[1]),el('span',null,r[3]+' · '+r[4]+' · '+r[5]),SUM[r[0]]?null:el('span',{class:'tag wait'},'요약 준비 중')),el('span',{style:'font-size:15px;font-weight:500;color:#1B2430'},r[6])))}if(!hits.length)box.append(el('div',{class:'empty'},'검색 결과가 없습니다. 부서명, 의원 이름, 사업명으로 찾아 보세요.'));c.append(box)}
+async function update(){writeHash();$('viewBtn').textContent=S.view==='dept'?'의원 질의 노트':'부서별 정리로 돌아가기';renderRail();if(S.q.trim().length>=2){$('side').style.display='none';renderSearch();return}$('side').style.display='';if(S.view==='member'){renderMember();renderSideMember()}else{renderSideDept();await renderDept()}}
+function clearQ(){S.q='';$('q').value=''}
+$('home').addEventListener('click',e=>{e.preventDefault();clearQ();S.view='dept';S.menu='audit';S.guk=null;S.dept='전체';S.open={};update();window.scrollTo(0,0)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){clearQ();update()}});
+$('viewBtn').addEventListener('click',()=>{clearQ()});
+$('viewBtn').addEventListener('click',()=>{S.open={};S.view=S.view==='dept'?'member':'dept';update()});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{S.q=e.target.value;update()},200)});
+(async()=>{try{[IDX,SUM,HIST,MEM,SEARCH]=await Promise.all(['index','summaries','history','members','search'].map(n=>j('data/'+n+'.json')));try{SKIP=new Set(await j('data/skipped.json'))}catch(e){}orgSort();readHash();$('upd').textContent='데이터 기준일 '+IDX.updated+'.';
+const mids=new Set();for(const id of HIST.flatMap(h=>h.ids))mids.add(+id.split('-')[0]);await Promise.all([...mids].map(cardsFor));await update()}catch(e){$('content').append(el('div',{class:'empty'},'데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));console.error(e)}})();
+</script>
+</body>
+</html>
