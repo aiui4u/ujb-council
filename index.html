@@ -71,7 +71,9 @@ main.content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap
 .tag.wait{background:#FFF4E5;color:#8A4B08;border:1px solid #F3C98B}
 .card h3{margin:0;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;line-height:1.45;color:var(--ink)}
 .ln{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.6;color:var(--ink2);background:transparent;border:1px solid transparent}
-.ln:hover{background:var(--soft)}
+.ln:hover{background:#EEF5FC;outline:2px solid #3F7FC4;outline-offset:-2px;border-radius:8px}
+.ln:hover .lb{background:#3F7FC4;color:#fff}
+.ln:focus-visible{outline:3px solid #2F6FD0;outline-offset:-3px;border-radius:8px}
 .ln.on{background:var(--accent-s);border-color:#9DB6D8}
 .ln .lb{flex:none;min-width:34px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--muted2);margin-top:2px;text-align:center}
 .talk{display:flex;flex-direction:column;gap:8px;padding:6px 4px 10px 12px}
@@ -127,7 +129,7 @@ footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1
 </div>
 </header>
 <div class="wrap"><div class="layout"><aside class="side" id="side" aria-label="목록"></aside><main class="content" id="content" tabindex="-1"></main></div></div>
-<footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들었으며, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
+<footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들고 담당자가 확인하며, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
 <script>
 const COLORS={plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
 const S={view:'dept',menu:'audit',guk:null,dept:'전체',member:null,q:'',open:{}};
