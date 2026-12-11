@@ -132,7 +132,7 @@ footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1
 <footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들고 담당자가 확인하며, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
 <script>
 const COLORS={plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
-const S={view:'dept',menu:'audit',guk:null,dept:'전체',member:null,q:'',open:{}};
+const S={view:'dept',menu:'budget',guk:null,dept:'전체',member:null,q:'',open:{}};
 let HP=Promise.resolve(),IDX,SUM,HIST,MEM,SEARCH,SKIP=new Set();const CARDS={},LOADED={};
 const $=id=>document.getElementById(id);
 function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
@@ -178,7 +178,7 @@ c.append(el('p',{class:'note'},'비율은 한 의원이 같은 부서에 이어�
 async function renderSearch(){const c=$('content');if(!SEARCH){c.innerHTML='';c.append(el('p',{class:'note'},'검색 목록을 불러오는 중…'));SEARCH=await j('data/search.json')}c.innerHTML='';const q=S.q.trim();const words=q.split(/\s+/).filter(Boolean);const hits=SEARCH.filter(r=>{const hay=(r[2]+' '+r[3]+' '+r[4]+' '+r[6]+' '+IDX.labels[r[1]]);return words.every(w=>hay.includes(w))}).slice(0,200);c.append(el('div',{class:'shead'},el('h2',{class:'h2'},'검색 결과'),el('button',{type:'button',class:'toggle',onclick:()=>{clearQ();update()}},'✕ 검색 닫기')));c.append(el('p',{class:'note'},'"'+q+'" · '+hits.length+'건'+(hits.length===200?' (상위 200건)':'')));const box=el('div',{class:'res'});for(const r of hits){box.append(el('button',{type:'button',class:'ritem',onclick:()=>{S.q='';$('q').value='';S.view='dept';S.menu=r[1];S.guk=r[2];S.dept=r[3];S.focus=r[0];S.open={};S.open[r[0]+':all']=true;S.open[r[0]+':0']=true;update()}},el('span',{class:'meta'},mchip(r[1]),el('span',null,r[3]+' · '+r[4]+' · '+r[5]),null),el('span',{style:'font-size:15px;font-weight:500;color:#1B2430'},r[6])))}if(!hits.length)box.append(el('div',{class:'empty'},'검색 결과가 없습니다. 부서명, 의원 이름, 사업명으로 찾아 보세요.'));c.append(box)}
 async function update(){writeHash();$('viewBtn').textContent=S.view==='dept'?'의원 질의 노트':'부서별 정리로 돌아가기';renderRail();if(S.q.trim().length>=2){$('side').style.display='none';renderSearch();return}$('side').style.display='';if(S.view==='member'){if(!MEM)MEM=await j('data/members.json');renderMember();renderSideMember()}else{renderSideDept();await renderDept()}}
 function clearQ(){S.q='';$('q').value=''}
-$('home').addEventListener('click',e=>{e.preventDefault();clearQ();S.view='dept';S.menu='audit';S.guk=null;S.dept='전체';S.open={};update();window.scrollTo(0,0)});
+$('home').addEventListener('click',e=>{e.preventDefault();clearQ();S.view='dept';S.menu='budget';S.guk=null;S.dept='전체';S.open={};update();window.scrollTo(0,0)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Escape'){clearQ();update()}});
 $('viewBtn').addEventListener('click',()=>{clearQ()});
 $('viewBtn').addEventListener('click',()=>{S.open={};S.view=S.view==='dept'?'member':'dept';update()});
