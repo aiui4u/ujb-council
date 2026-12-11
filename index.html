@@ -119,7 +119,7 @@ footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1
 <header class="top">
 <div class="wrap">
 <div class="hrow">
-<div><h1><a href="#" id="home" class="home" title="처음 화면으로">의정부시의회 회의록 부서별 정리</a></h1><p class="sub1">제10대 의정 노선 · 역을 누르면 그 회의의 질의가 열립니다</p><p class="sub2">공식 회의록 기준 · 부서별 4줄 요약 (줄을 누르면 실제 대화가 열립니다)</p></div>
+<div><h1><a href="#" id="home" class="home" title="처음 화면으로">의정부시의회 회의록 부서별 요약 정리</a></h1><p class="sub1">제10대 의정 노선 · 역을 누르면 그 회의의 질의가 열립니다</p><p class="sub2">공식 회의록 기준 · 부서별 4줄 요약 (줄을 누르면 실제 대화가 열립니다)</p></div>
 <div class="tools">
 <button type="button" class="btn-dark" id="viewBtn" hidden>의원 질의 노트</button>
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">검색</span><input id="q" type="search" placeholder="부서, 의원, 키워드 검색" autocomplete="off"></label>
@@ -129,7 +129,7 @@ footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1
 </div>
 </header>
 <div class="wrap"><div class="layout"><aside class="side" id="side" aria-label="목록"></aside><main class="content" id="content" tabindex="-1"></main></div></div>
-<footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들고 담당자가 확인하며, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
+<footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들었고, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
 <script>
 const COLORS={plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
 const S={view:'dept',menu:'budget',guk:null,dept:'전체',member:null,q:'',open:{}};
