@@ -22,6 +22,7 @@ h1{margin:0;font-size:22px;font-weight:700;color:#13202E}
 .doc{margin:16px 0 48px;padding:12px 0;background:#fff;border:1px solid #C3CBD4;border-radius:6px}
 .ln{display:flex;gap:14px;padding:6px 20px;font-size:15px;scroll-margin-top:40vh}
 .ln .no{flex:none;width:34px;text-align:right;color:#9AA3AD;font-size:12px;padding-top:3px;text-decoration:none}
+.ln .no.time{width:64px;font-variant-numeric:tabular-nums;color:#5B6472}
 .ln.dim{color:#9AA3AD;font-size:13px}
 .ln.hit{background:#FFF1C2;outline:2px solid #E0B100;outline-offset:-2px}
 footer p{margin:0 0 32px;font-size:12px;color:#5B6472}
@@ -35,9 +36,9 @@ footer p{margin:0 0 32px;font-size:12px;color:#5B6472}
 <p class="meta" id="meta"></p>
 </div></header>
 <div class="wrap">
-<p class="notice">이 스크립트는 회의 영상 자막을 AI로 교정한 참고 자료입니다. 공식 회의록이 아니며, 표현이나 숫자가 실제 발언과 다를 수 있습니다. 공식 회의록이 시의회 누리집에 게시되면 원문 링크로 바뀝니다.</p>
+<p class="notice" id="notice">이 스크립트는 회의 영상 자막을 AI로 교정한 참고 자료입니다. 공식 회의록이 아니며, 표현이나 숫자가 실제 발언과 다를 수 있습니다. 공식 회의록이 시의회 누리집에 게시되면 원문 링크로 바뀝니다.</p>
 <div class="doc" id="doc"></div>
-<footer><p>자료: 의정부시의회 회의 영상 자막(교정본). 정확한 내용은 공식 회의록 게시 후 원문을 기준으로 합니다.</p></footer>
+<footer><p id="source">자료: 의정부시의회 회의 영상 자막(교정본). 정확한 내용은 공식 회의록 게시 후 원문을 기준으로 합니다.</p></footer>
 </div>
 <script>
 const p=new URLSearchParams(location.search);const mid=(p.get('m')||'').replace(/\D/g,'');
@@ -46,9 +47,13 @@ fetch('data/script/'+mid+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).th
 document.title=d.title+' · 회의 스크립트';
 document.getElementById('title').textContent=d.title;
 document.getElementById('meta').textContent=d.committee+' · '+d.date+' · '+d.source;
+if(d.timestamps){
+document.getElementById('notice').textContent='개회부터 산회까지 전체 영상 자막을 표시합니다. 선택한 발언 위치를 강조합니다. 자동 생성 자막의 이름, 표현, 숫자는 실제 발언과 다를 수 있습니다.';
+document.getElementById('source').textContent='자료: 의정부시의회 회의 영상 자동 생성 자막.';
+}
 const box=document.getElementById('doc');
 d.lines.forEach((t,i)=>{const n=i+1;const row=document.createElement('div');row.className='ln'+(/^\(.*\)$/.test(t)?' dim':'');row.id='L'+n;
-const a=document.createElement('a');a.className='no';a.href='#L'+n;a.textContent=n;const s=document.createElement('span');s.textContent=t;row.append(a,s);box.append(row)});
+const a=document.createElement('a');a.className=d.timestamps?'no time':'no';a.href='#L'+n;a.textContent=d.timestamps?.[i]??n;const s=document.createElement('span');s.textContent=t;row.append(a,s);box.append(row)});
 const go=()=>{document.querySelectorAll('.ln.hit').forEach(x=>x.classList.remove('hit'));const t=location.hash&&document.getElementById(location.hash.slice(1));if(t){t.classList.add('hit');t.scrollIntoView({block:'center'})}};go();window.addEventListener('hashchange',go);
 }).catch(()=>{document.getElementById('doc').textContent='스크립트를 불러오지 못했습니다.'});
 </script>
