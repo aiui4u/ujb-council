@@ -12,7 +12,7 @@ SITE = '../data'
 
 
 def run():
-    files = [f for f in glob.glob('data/manual/*.json') if not f.endswith('_script.json')]
+    files = [f for f in glob.glob('data/manual/*.json') if not f.endswith(('_script.json', '_ts.json'))]
     if not files:
         return
     idx = json.load(open(f'{SITE}/index.json'))
@@ -24,8 +24,15 @@ def run():
         m = D['meeting']
         mid, cat = m['mid'], m['cat']
         lines = json.load(open(f.replace('.json', '_script.json')))
-        json.dump({'title': m['title'], 'committee': m['committee'], 'date': m['date'], 'source': m['source'], 'lines': lines},
-                  open(f'{SITE}/script/{mid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+        doc = {'title': m['title'], 'committee': m['committee'], 'date': m['date'], 'source': m['source']}
+        tsf = f.replace('.json', '_ts.json')
+        if os.path.exists(tsf):  # 영상 자막 시각(유튜브 기준)을 줄마다 함께 표시
+            doc['timestamps'] = json.load(open(tsf))
+            doc['corrected'] = True
+        if m.get('sourceUrl'):
+            doc['sourceUrl'] = m['sourceUrl']
+        doc['lines'] = lines
+        json.dump(doc, open(f'{SITE}/script/{mid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
         url = lambda n: f'script.html?m={mid}#L{n}'
         again = idx['meetings'].get(str(mid), {}).get('src') == 'script'
         cards = []
@@ -38,7 +45,8 @@ def run():
             search.append([bid, cat, it['guk'], it['dept'], it['asker'], m['date'], it['title']])
         json.dump(cards, open(f'{SITE}/cards/{mid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
         idx['meetings'][str(mid)] = {'date': m['date'], 'session': m['session'], 'order': m['order'],
-                                     'committee': m['committee'], 'title': m['title'], 'src': 'script'}
+                                     'committee': m['committee'], 'title': m['title'], 'src': 'script',
+                                     **({'sourceUrl': m['sourceUrl']} if m.get('sourceUrl') else {})}
         lst = idx['index'].setdefault(cat, [])
         for c in ([] if again else cards):
             g = next((x for x in lst if x['guk'] == c['guk']), None)
