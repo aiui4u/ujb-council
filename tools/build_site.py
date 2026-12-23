@@ -15,7 +15,7 @@ BLOCK_OVERRIDE = {'5466-32': ('시민안전국', '녹지산림과'), '5423-19': 
 
 os.makedirs(SITE + '/cards', exist_ok=True)
 O = json.load(open('data/org_map.json'))
-LAB = {'budget': '예산안', 'plan': '주요업무계획보고', 'supp': '추가경정예산안', 'audit': '행정사무감사', 'settle': '결산 승인안'}
+LAB = {'budget': '예산안', 'plan': '주요업무계획보고', 'supp': '추가경정예산안', 'audit': '행정사무감사', 'settle': '결산 승인안', 'yegyeol': '예산결산특별위원회'}
 PROC = re.compile(r'착석|실시하겠습니다|부문별 감사|감사를 시작|증인|선서|형사소송법|서류제출|고발|거짓|증언|안내말씀|상정|의사일정|정회|개의|산회|속개|청취|나오셔서|보고하여 주시기|성원이|선포|의결|이의 있|질의하실 위원|자리정돈|질의 답변을 하도록|질의해 주시기')
 SKIP = re.compile(r'위원입니다|의원입니다|안녕하십니까|안녕하세요|수고 많으십니다|수고하십니다|수고가 많|고생 많|반갑습니다|질의하겠습니다|질문하겠습니다|질의드리겠습니다|여쭙겠습니다|여쭤보겠습니다|감사합니다|^네[.,]?$')
 
@@ -151,8 +151,8 @@ for m in members:
             continue
         seen.add(r['word']); rr.append(r)
     m['repeats'] = rr[:4]
-json.dump({'labels': LAB, 'menuOrder': ['budget', 'plan', 'supp', 'audit', 'settle'],
-           'when': {'budget': '12월', 'plan': '7월', 'supp': '8월', 'audit': '10월', 'settle': '10~11월'},
+json.dump({'labels': LAB, 'menuOrder': ['budget', 'plan', 'supp', 'audit', 'settle', 'yegyeol'],
+           'when': {'budget': '12월', 'plan': '7월', 'supp': '8월', 'audit': '10월', 'settle': '10~11월', 'yegyeol': '12월'},
            'index': idx, 'mids': {k: sorted(v) for k, v in mids_by.items()}, 'meetings': meetings,
            'updated': datetime.date.today().isoformat(), 'lastMinutesId': max(meetings)}, open(f'{SITE}/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(search, open(f'{SITE}/search.json', 'w'), ensure_ascii=False, separators=(',', ':'))

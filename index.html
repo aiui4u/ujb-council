@@ -27,8 +27,8 @@ header.top{background:var(--surface);border-bottom:1px solid var(--line)}
 .btn-dark{height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:22px;padding:0 14px;height:44px;background:#fff;min-width:260px}
 .search input{border:0;outline:0;font-size:14px;flex:1;background:transparent;color:var(--ink2)}
-.rail{position:relative;display:grid;grid-template-columns:repeat(5,minmax(96px,1fr));padding:4px 0 22px;overflow-x:auto}
-.rail::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:10px;border-radius:4px;background:var(--rail)}
+.rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(96px,1fr));padding:4px 0 22px;overflow-x:auto}
+.rail::before{content:"";position:absolute;left:8.33%;right:8.33%;top:21px;height:10px;border-radius:4px;background:var(--rail)}
 .station{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:0 4px;min-height:44px}
 .dot{width:44px;height:44px;border-radius:22px;background:#fff;border:7px solid}
 .station.on .dot{border-width:13px}
@@ -108,7 +108,7 @@ main.content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap
 footer{border-top:1px solid var(--line);background:#fff}
 footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1.7}
 .rail .station{min-width:96px}
-@media (max-width:720px){.rail{grid-template-columns:repeat(5,128px);margin:0 -16px;padding-left:8px;padding-right:8px}.rail::before{left:72px;right:auto;width:512px}aside.side{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:12px}.side h2,.side .grp,.side .note{display:none}.item{flex:none;width:auto;white-space:nowrap;border:1px solid var(--line2);border-radius:20px;gap:8px}.layout{padding-top:12px}.bar{grid-template-columns:120px minmax(0,1fr) 44px}}
+@media (max-width:720px){.rail{grid-template-columns:repeat(6,128px);margin:0 -16px;padding-left:8px;padding-right:8px}.rail::before{left:72px;right:auto;width:640px}aside.side{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:12px}.side h2,.side .grp,.side .note{display:none}.item{flex:none;width:auto;white-space:nowrap;border:1px solid var(--line2);border-radius:20px;gap:8px}.layout{padding-top:12px}.bar{grid-template-columns:120px minmax(0,1fr) 44px}}
 .home{color:inherit;text-decoration:none}.home:hover{color:var(--accent)}
 .shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -131,7 +131,7 @@ footer p{margin:0;padding:18px 0;font-size:12px;color:var(--muted);line-height:1
 <div class="wrap"><div class="layout"><aside class="side" id="side" aria-label="목록"></aside><main class="content" id="content" tabindex="-1"></main></div></div>
 <footer><div class="wrap"><p>자료: 의정부시의회 공식 회의록(www.ujbcl.go.kr). 4줄 요약은 AI가 만들었고, 정확한 내용은 원문 회의록을 기준으로 합니다. <span id="upd"></span></p></div></footer>
 <script>
-const COLORS={plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
+const COLORS={yegyeol:['#D7F1F1','#0B5354','#0F8B8D'],plan:['#FFF1C2','#6B4E00','#E0B100'],supp:['#DCEBFF','#174A93','#2F6FD0'],audit:['#FDE2E1','#9B1C1C','#D64545'],settle:['#DDF3E4','#1D6237','#2E9A57'],budget:['#ECE3FB','#57309A','#8A5CD6']};
 const S={view:'dept',menu:'budget',guk:null,dept:'전체',member:null,q:'',open:{}};
 let HP=Promise.resolve(),IDX,SUM,HIST,MEM,SEARCH,SKIP=new Set();const CARDS={},LOADED={};
 const $=id=>document.getElementById(id);
